@@ -48,7 +48,7 @@ var browserEventNames = map[BrowserEvent]string{
 	BrowserRemove:         "BrowserRemove",
 	BrowserCacheExhausted: "BrowserCacheExhausted",
 	BrowserAllForNow:      "BrowserAllForNow",
-	BrowserFailure:        "BrowserAllForNow",
+	BrowserFailure:        "BrowserFailure",
 }
 
 // String returns a name of BrowserEvent
