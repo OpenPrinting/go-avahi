@@ -24,8 +24,6 @@ import (
 //	AvahiIfIndex interface,
 //	AvahiProtocol proto,
 //	AvahiBrowserEvent event,
-//	char *name,
-//	char *type,
 //	char *domain,
 //	AvahiLookupResultFlags flags,
 //	void *userdata);
@@ -216,7 +214,7 @@ func domainBrowserCallback(
 	ifidx C.AvahiIfIndex,
 	proto C.AvahiProtocol,
 	event C.AvahiBrowserEvent,
-	name, svctype, domain *C.char,
+	domain *C.char,
 	flags C.AvahiLookupResultFlags,
 	p unsafe.Pointer) {
 
