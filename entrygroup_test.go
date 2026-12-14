@@ -125,8 +125,8 @@ func TestEntryGroupAddRecord(t *testing.T) {
 		IfIdx:  IfIndexUnspec,
 		Proto:  ProtocolUnspec,
 		Name:   testName("go-avahi-test") + ".local",
-		RClass: DNSClass(1),  // IN
-		RType:  DNSType(16),  // TXT
+		RClass: DNSClassIN,  // IN
+		RType:  DNSTypeTXT,  // TXT
 		TTL:    120 * time.Second,
 		RData:  []byte{4, 't', 'e', 's', 't'}, // one TXT string: "test"
 	}
@@ -157,8 +157,8 @@ func TestEntryGroupAddRecordInvalidTTL(t *testing.T) {
 			IfIdx:  IfIndexUnspec,
 			Proto:  ProtocolUnspec,
 			Name:   testName("go-avahi-test") + ".local",
-			RClass: DNSClass(1),
-			RType:  DNSType(16),
+			RClass: DNSClassIN,
+			RType:  DNSTypeTXT,
 			TTL:    tt.ttl,
 			RData:  []byte{0},
 		}
