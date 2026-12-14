@@ -125,8 +125,8 @@ func TestEntryGroupAddRecord(t *testing.T) {
 		IfIdx:  IfIndexUnspec,
 		Proto:  ProtocolUnspec,
 		Name:   testName("go-avahi-test") + ".local",
-		RClass: DNSClassIN,  // IN
-		RType:  DNSTypeTXT,  // TXT
+		RClass: DNSClassIN,
+		RType:  DNSTypeTXT,
 		TTL:    120 * time.Second,
 		RData:  []byte{4, 't', 'e', 's', 't'}, // one TXT string: "test"
 	}
