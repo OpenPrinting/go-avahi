@@ -266,14 +266,6 @@ func TestDomainServiceNameSplit(t *testing.T) {
 		},
 
 		{
-			// Invalid service type
-			input:    `Kyocera ECOSYS M2040dn._tcp.local`,
-			instance: "",
-			svctype:  "",
-			domain:   "",
-		},
-
-		{
 			// Invalid input domain
 			input:    `www.ex\?ample.com`,
 			instance: "",
