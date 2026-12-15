@@ -103,6 +103,8 @@ func NewHostNameResolver(
 		if use == LookupUseMulticast && isLocalhost(hostname) {
 			loopback, err := Loopback()
 			if err != nil {
+				resolver.queue.Close()
+				resolver.handle.Delete()
 				return nil, err
 			}
 
@@ -123,6 +125,8 @@ func NewHostNameResolver(
 					addr = loopbackIP6
 
 				default:
+					resolver.queue.Close()
+					resolver.handle.Delete()
 					return nil, ErrInvalidProtocol
 				}
 
