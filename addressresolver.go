@@ -77,16 +77,16 @@ func NewAddressResolver(
 	addr netip.Addr,
 	flags LookupFlags) (*AddressResolver, error) {
 
-	// Initialize AddressResolver structure
-	resolver := &AddressResolver{clnt: clnt}
-	resolver.handle = cgo.NewHandle(resolver)
-	resolver.queue.init()
-
 	// Convert address to AvahiAddress
 	caddr, err := makeAvahiAddress(addr)
 	if err != nil {
 		return nil, ErrInvalidAddress
 	}
+	
+	// Initialize AddressResolver structure
+	resolver := &AddressResolver{clnt: clnt}
+	resolver.handle = cgo.NewHandle(resolver)
+	resolver.queue.init()
 
 	// Create AvahiAddressResolver
 	avahiClient := clnt.begin(false)
